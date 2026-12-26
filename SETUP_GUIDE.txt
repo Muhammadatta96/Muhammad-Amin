@@ -1,0 +1,45 @@
+A.H COLLECTION - SETUP GUIDE (sirf ek dafa karna hai, free hai)
+
+Ab admin ke changes Firebase database mein save hote hain, is liye ek device se change karte hi
+sab devices par nazar aate hain. Koi Publish / content.js / GitHub upload ki zaroorat nahi.
+
+STEP 1: Firebase project banayein
+ 1. https://console.firebase.google.com par apne Google account se login karein.
+ 2. "Create a project" dabayein, naam likhein (jaise ah-collection), Google Analytics band kar dein.
+
+STEP 2: Database aur login on karein
+ 1. Left menu: Build -> Firestore Database -> Create database.
+    Location chunein (jaise asia-south1), "Production mode" chunein, Create.
+ 2. Firestore ke upar "Rules" tab kholein. Wahan jo kuch likha hai sab delete karein,
+    is folder ki firestore.rules file ka poora text paste karein, aur Publish dabayein.
+    (Rules mein aminnote05@gmail.com hai. Agar aap dusri email se admin banate hain
+     to rules mein bhi wohi email likhein.)
+ 3. Left menu: Build -> Authentication -> Get started -> Email/Password -> Enable -> Save.
+ 4. Authentication -> Users tab -> Add user. Email: aminnote05@gmail.com, aur apna naya password.
+    Yahi aap ka admin login hai.
+ 5. Authentication -> Settings -> Authorized domains -> Add domain:
+    muhammadamin-plum.vercel.app
+
+STEP 3: Config (ho chuka hai, firebase-config.js mein lag gayi hai)
+ 1. Firebase mein Project settings (gear icon) -> "Your apps" -> Web app (</>) -> naam likhein -> Register app.
+ 2. Jo "firebaseConfig" dikhe, uski 6 values copy karein.
+ 3. firebase-config.js kholein aur PASTE_YAHAN ki jagah apni values likhein (quotes ke andar).
+
+STEP 4: GitHub par upload karein
+ GitHub repo se purani files delete karein: script.js, editor.js, content.js, README.txt
+ (content (1).js bhi agar hai). Phir is folder ki saari files upload karein:
+ index.html, collection.html, about.html, services.html, gallery.html, contact.html,
+ style.css, app.js, firebase-config.js. Commit karein, Vercel khud deploy kar dega.
+
+STEP 5: Istemal
+ - Site par Admin Login dabayein, apni email aur password se login karein.
+ - Pehli dafa login par default products aur gallery database mein khud save ho jate hain.
+ - Add Product / Manage / Gallery / Page Text se changes karein. Sab devices par foran nazar aate hain.
+ - Orders tab mein saare customer orders kisi bhi device par live nazar aate hain.
+ - Password badalne ke liye Settings tab se reset email mangwayein.
+
+NOTES
+ - firebase-config.js ki values chhupi nahi hoti, ye normal hai. Security Firestore rules se hai.
+ - Photos site mein hi chhoti karke save hoti hain. Bohat bari photo reject ho sakti hai.
+ - Free plan (Spark) chhoti dukaan ke liye kaafi hai.
+ - Order ki email FormSubmit se aati hai. Pehli email mein confirmation link ko activate karein.
